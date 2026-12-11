@@ -33,7 +33,6 @@ public class FileRepositoryDatabaseImpl implements FileRepository {
                 File file = new File(
                         (UUID) resultSet.getObject("id"),
                         resultSet.getString("name"),
-                        resultSet.getString("path"),
                         resultSet.getLong("size_bytes")
                 );
                 files.add(file);
@@ -48,15 +47,14 @@ public class FileRepositoryDatabaseImpl implements FileRepository {
 
     @Override
     public File create(File file) {
-        String query = "INSERT INTO file (id, name, path, size_bytes) VALUES (?, ?, ?, ?)";
+        String query = "INSERT INTO file (id, name, size_bytes) VALUES (?, ?, ?)";
 
         try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement(query)) {
 
             statement.setObject(1, file.getId());
             statement.setString(2, file.getName());
-            statement.setString(3, file.getPath());
-            statement.setLong(4, file.getSizeBytes());
+            statement.setLong(3, file.getSizeBytes());
             statement.executeUpdate();
 
             return file;
@@ -67,15 +65,14 @@ public class FileRepositoryDatabaseImpl implements FileRepository {
 
     @Override
     public File update(File updatedFile) {
-        String query = "UPDATE file SET name = ?, path = ?, size_bytes = ? WHERE id = ?";
+        String query = "UPDATE file SET name = ?, size_bytes = ? WHERE id = ?";
 
         try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement(query)) {
 
             statement.setString(1, updatedFile.getName());
-            statement.setString(2, updatedFile.getPath());
-            statement.setLong(3, updatedFile.getSizeBytes());
-            statement.setObject(4, updatedFile.getId());
+            statement.setLong(2, updatedFile.getSizeBytes());
+            statement.setObject(3, updatedFile.getId());
             statement.executeUpdate();
 
             return updatedFile;
@@ -113,7 +110,6 @@ public class FileRepositoryDatabaseImpl implements FileRepository {
                     File file = new File(
                             (UUID) resultSet.getObject("id"),
                             resultSet.getString("name"),
-                            resultSet.getString("path"),
                             resultSet.getLong("size_bytes")
                     );
                     return Optional.of(file);

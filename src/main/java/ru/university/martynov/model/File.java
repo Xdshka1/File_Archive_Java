@@ -6,13 +6,11 @@ public class File {
 
     private UUID id;
     private String name;
-    private String path;
     private long sizeBytes;
 
-    public File(UUID id, String name, String path, long sizeBytes) {
+    public File(UUID id, String name, long sizeBytes) {
         this.id = id;
         this.name = name;
-        this.path = path;
         this.sizeBytes = sizeBytes;
     }
 
@@ -27,12 +25,6 @@ public class File {
     public String getName() {
         return name;
     }
-
-
-    public String getPath() {
-        return path;
-    }
-
 
     public long getSizeBytes() {
         return sizeBytes;

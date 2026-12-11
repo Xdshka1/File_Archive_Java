@@ -151,7 +151,6 @@ public class ArchiveRepositoryDatabaseImpl implements ArchiveRepository {
                     File file = new File(
                             (UUID) rs.getObject("id"),
                             rs.getString("name"),
-                            rs.getString("path"),
                             rs.getLong("size_bytes")
                     );
                     files.add(file);

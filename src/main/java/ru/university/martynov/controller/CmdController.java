@@ -160,12 +160,9 @@ public class CmdController {
         System.out.print("Введите имя файла: ");
         String name = scanner.nextLine();
 
-        System.out.print("Введите путь к файлу: ");
-        String path = scanner.nextLine();
-
         long size = readLong("Введите размер файла в байтах: ");
 
-        File file = new File(UUID.randomUUID(), name, path, size);
+        File file = new File(UUID.randomUUID(), name, size);
         fileService.create(file);
         archiveService.addFileToArchive(archiveId, file);
 
@@ -239,7 +236,7 @@ public class CmdController {
     }
 
     private String formatFile(File file) {
-        return String.format("id = %s, name = %s, path = %s, size = %d байт",
-                file.getId(), file.getName(), file.getPath(), file.getSizeBytes());
+        return String.format("id = %s, name = %s, size = %d байт",
+                file.getId(), file.getName(), file.getSizeBytes());
     }
 }
