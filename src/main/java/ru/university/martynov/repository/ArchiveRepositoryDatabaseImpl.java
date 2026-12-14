@@ -3,11 +3,12 @@ package ru.university.martynov.repository;
 import ru.university.martynov.model.Archive;
 import ru.university.martynov.model.File;
 
-import javax.sql.DataSource;
 import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Statement;
+import javax.sql.DataSource;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.Statement;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -21,6 +22,22 @@ public class ArchiveRepositoryDatabaseImpl implements ArchiveRepository {
 
     public ArchiveRepositoryDatabaseImpl(DataSource dataSource) {
         this.dataSource = dataSource;
+        initTable();
+    }
+
+    private void initTable() {
+        String sql = "CREATE TABLE IF NOT EXISTS archive (" +
+                "id UUID PRIMARY KEY, " +
+                "title VARCHAR(255) NOT NULL, " +
+                "created_at TIMESTAMP NOT NULL" +
+                ")";
+
+        try (Connection connection = dataSource.getConnection();
+             Statement statement = connection.createStatement()) {
+            statement.executeUpdate(sql);
+        } catch (SQLException e) {
+            throw new RuntimeException("Ошибка при инициализации таблицы archive", e);
+        }
     }
 
     @Override

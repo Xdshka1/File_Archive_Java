@@ -2,11 +2,12 @@ package ru.university.martynov.repository;
 
 import ru.university.martynov.model.File;
 
-import javax.sql.DataSource;
 import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Statement;
+import javax.sql.DataSource;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -18,6 +19,23 @@ public class FileRepositoryDatabaseImpl implements FileRepository {
 
     public FileRepositoryDatabaseImpl(DataSource dataSource) {
         this.dataSource = dataSource;
+        initTable();
+    }
+
+    private void initTable() {
+        String sql = "CREATE TABLE IF NOT EXISTS file (" +
+                "id UUID PRIMARY KEY, " +
+                "name VARCHAR(255) NOT NULL, " +
+                "size_bytes BIGINT NOT NULL, " +
+                "archive_id UUID REFERENCES archive(id) ON DELETE CASCADE" +
+                ")";
+
+        try (Connection connection = dataSource.getConnection();
+             Statement statement = connection.createStatement()) {
+            statement.executeUpdate(sql);
+        } catch (SQLException e) {
+            throw new RuntimeException("Ошибка при инициализации таблицы file", e);
+        }
     }
 
     @Override
