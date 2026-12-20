@@ -1,0 +1,13 @@
+
+spring:
+  application:
+    name: file-archive
+
+  datasource:
+    url: jdbc:h2:./data/archive_db
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+server:
+  port: 8080
