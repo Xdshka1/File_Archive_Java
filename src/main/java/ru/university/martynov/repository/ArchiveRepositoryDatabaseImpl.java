@@ -1,5 +1,7 @@
+
 package ru.university.martynov.repository;
 
+import org.springframework.stereotype.Repository;
 import ru.university.martynov.model.Archive;
 import ru.university.martynov.model.File;
 
@@ -16,6 +18,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+@Repository
 public class ArchiveRepositoryDatabaseImpl implements ArchiveRepository {
 
     private final DataSource dataSource;

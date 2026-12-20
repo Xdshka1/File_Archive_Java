@@ -1,5 +1,7 @@
+
 package ru.university.martynov.service;
 
+import org.springframework.stereotype.Service;
 import ru.university.martynov.exception.ArchiveNotFoundException;
 import ru.university.martynov.exception.ArchiveTitleException;
 import ru.university.martynov.exception.FileNotFoundException;
@@ -12,6 +14,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+@Service
 public class ArchiveService {
 
     private final ArchiveRepository archiveRepository;

@@ -1,5 +1,8 @@
+
 package ru.university.martynov.repository;
 
+import org.springframework.stereotype.Repository;
+import org.springframework.context.annotation.DependsOn;
 import ru.university.martynov.model.File;
 
 import java.sql.Connection;
@@ -13,6 +16,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+@Repository
+@DependsOn("archiveRepositoryDatabaseImpl")
 public class FileRepositoryDatabaseImpl implements FileRepository {
 
     private final DataSource dataSource;

@@ -1,5 +1,7 @@
+
 package ru.university.martynov.service;
 
+import org.springframework.stereotype.Service;
 import ru.university.martynov.exception.FileNotFoundException;
 import ru.university.martynov.model.File;
 import ru.university.martynov.repository.FileRepository;
@@ -8,6 +10,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+@Service
 public class FileService {
 
     private final FileRepository fileRepository;
