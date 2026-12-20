@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Archive</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">FA</div>
+        <div>
+            <h2>File Archive</h2>
+            <p>Менеджер архивов</p>
+        </div>
+    </div>
+
+    <div class="nav-label">УПРАВЛЕНИЕ</div>
+
+    <nav class="navigation">
+        <button id="archivesNav" class="nav-button active">
+            ▣ Все архивы
+        </button>
+
+        <button id="filesNav" class="nav-button">
+            ▤ Все файлы
+        </button>
+    </nav>
+
+    <div class="server-status">
+        <span id="statusDot" class="status-dot"></span>
+        <span id="serverStatus">Подключение...</span>
+    </div>
+
+</aside>
+
+<main class="workspace">
+
+    <header class="page-header">
+        <div>
+            <h1 id="pageTitle">Все архивы</h1>
+            <p id="pageDescription">
+                Управление архивами и файлами
+            </p>
+        </div>
+
+        <button id="createButton" class="button primary">
+            + Создать архив
+        </button>
+    </header>
+
+    <section class="statistics">
+
+        <article class="stat-card">
+            <p>Всего архивов</p>
+            <strong id="archiveCount">0</strong>
+        </article>
+
+        <article class="stat-card">
+            <p>Всего файлов</p>
+            <strong id="fileCount">0</strong>
+        </article>
+
+        <article class="stat-card">
+            <p>Общий размер</p>
+            <strong id="totalSize">0 Б</strong>
+        </article>
+
+    </section>
+
+    <section class="toolbar">
+
+        <input
+                id="searchInput"
+                type="search"
+                placeholder="Поиск по названию..."
+                autocomplete="off">
+
+        <button id="backButton"
+                class="button secondary"
+                hidden>
+            ← К архивам
+        </button>
+
+    </section>
+
+    <section id="content" class="content">
+        <div class="empty-state">Загрузка данных...</div>
+    </section>
+
+</main>
+
+<dialog id="editorDialog">
+
+    <form id="editorForm">
+
+        <div class="dialog-header">
+            <h2 id="dialogTitle">Создание архива</h2>
+            <button type="button"
+                    id="closeDialog"
+                    class="close-button">×</button>
+        </div>
+
+        <label for="nameInput" id="nameLabel">
+            Название
+        </label>
+
+        <input
+                id="nameInput"
+                type="text"
+                maxlength="255"
+                required>
+
+        <div id="sizeField" hidden>
+
+            <label for="sizeInput">Размер в байтах</label>
+
+            <input
+                    id="sizeInput"
+                    type="number"
+                    min="0"
+                    step="1"
+                    value="0">
+
+        </div>
+
+        <div class="dialog-actions">
+
+            <button type="button"
+                    id="cancelButton"
+                    class="button secondary">
+                Отмена
+            </button>
+
+            <button type="submit"
+                    class="button primary">
+                Сохранить
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<div id="notification" class="notification" role="status" hidden></div>
+
+</body>
+</html>
